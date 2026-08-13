@@ -1,16 +1,17 @@
-# <div align="center">🗄️ ADOLab</div>
+# 🎲 DominoPontaDeQuina
 
 <div align="center">
 
-### Laboratório de ADO.NET em C#
+### Sistema de Gerenciamento de Jogos de Dominó com Entity Framework Core
 
-Projeto desenvolvido com **C#**, **ADO.NET** e **SQL Server**
+Projeto acadêmico desenvolvido para demonstrar a utilização do **Entity Framework Core** na modelagem e no gerenciamento de dados de um sistema de partidas de dominó.
 
 <br>
 
 ![C#](https://img.shields.io/badge/C%23-239120?style=for-the-badge\&logo=c-sharp\&logoColor=white)
 ![.NET](https://img.shields.io/badge/.NET-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)
-![SQL Server](https://img.shields.io/badge/SQL%20Server-CC2927?style=for-the-badge\&logo=microsoft-sql-server\&logoColor=white)
+![Entity Framework](https://img.shields.io/badge/Entity%20Framework-512BD4?style=for-the-badge\&logo=dotnet\&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge\&logo=sqlite\&logoColor=white)
 
 </div>
 
@@ -18,56 +19,56 @@ Projeto desenvolvido com **C#**, **ADO.NET** e **SQL Server**
 
 ## 📖 Sobre o projeto
 
-O **ADOLab** é um laboratório acadêmico desenvolvido para a disciplina de **Acesso a Bancos de Dados com ADO.NET**.
+O **DominoPontaDeQuina** é um laboratório desenvolvido para a disciplina de **Acesso a Dados com Entity Framework Core**.
 
-O projeto implementa um **CRUD completo da entidade Aluno**, utilizando os principais recursos do ADO.NET para demonstrar diferentes técnicas de acesso ao banco de dados, incluindo os modos **conectado** e **desconectado**.
+O projeto implementa um modelo de dados completo para o jogo **Ponta de Quina**, utilizando o **Entity Framework Core** como ORM para realizar o mapeamento entre as entidades da aplicação e o banco de dados.
 
----
+O sistema é responsável pelo gerenciamento de:
 
-## 🎯 Objetivos
-
-* Implementar operações CRUD.
-* Utilizar o ADO.NET para acessar o SQL Server.
-* Aplicar boas práticas no desenvolvimento.
-* Utilizar consultas parametrizadas.
-* Demonstrar a diferença entre os modos conectado e desconectado.
-* Organizar o código utilizando o Repository Pattern.
+* 👤 Usuários do sistema.
+* 🎮 Perfis dos jogadores.
+* 🏆 Partidas de dominó.
+* 📊 Participações dos jogadores em cada partida.
 
 ---
 
-## 🚀 Funcionalidades
+## 🎯 Objetivos do projeto
 
-| Operação   | Implementação                    |
-| ---------- | -------------------------------- |
-| ➕ CREATE   | Inserção de alunos               |
-| 📋 READ    | Listagem de todos os registros   |
-| 🔍 READ    | Busca por ID                     |
-| 🔎 READ    | Busca por nome utilizando `LIKE` |
-| 📊 READ    | Contagem total de registros      |
-| ✏️ UPDATE  | Atualização de dados             |
-| 🗑️ DELETE | Remoção de registros             |
-| 💾 READ    | Consulta utilizando `DataTable`  |
+* Aplicar os conceitos do Entity Framework Core.
+* Implementar diferentes formas de configuração de entidades.
+* Utilizar Fluent API, Data Annotations e Convenções.
+* Construir relacionamentos entre entidades.
+* Criar e aplicar migrações.
+* Utilizar o SQLite como banco de dados.
 
 ---
 
-## 🔄 Fluxo de execução
+## 🏗️ Modelagem das entidades
+
+| Entidade             | Configuração     |
+| -------------------- | ---------------- |
+| **Usuario**          | Fluent API       |
+| **Jogador**          | Data Annotations |
+| **Jogo**             | Convenções       |
+| **ParticipacaoJogo** | Data Annotations |
+
+---
+
+## 🗄️ Estrutura do banco de dados
 
 ```text
-Banco de dados
-        ↓
-Criação da tabela
-        ↓
-Inserção dos registros
-        ↓
-Consultas
-        ↓
-Atualização
-        ↓
-Consulta em modo desconectado
-        ↓
-Remoção dos registros
-        ↓
-Validação dos resultados
+Usuario (1) ─────────── (N) Jogador
+
+Jogador (N) ─────────── (N) Jogo
+
+Relacionamento intermediário:
+
+ParticipacaoJogo
+├── JogoId
+├── JogadorId
+├── Posicao
+├── Pontuacao
+└── Vencedor
 ```
 
 ---
@@ -75,159 +76,196 @@ Validação dos resultados
 ## 📁 Estrutura do projeto
 
 ```text
-ADOLab
+DominoPontaDeQuina
 │
-├── ADOLab.Console
-│   ├── Program.cs
-│   └── appsettings.json
+├── DominoPontaDeQuina.Domain
+│   ├── Entities
+│   │   ├── Usuario.cs
+│   │   ├── Jogador.cs
+│   │   ├── Jogo.cs
+│   │   ├── ParticipacaoJogo.cs
+│   │   └── StatusJogo.cs
 │
-└── ADOLab.Data
-    ├── Database
-    │   └── DatabaseInitializer.cs
-    │
-    ├── Models
-    │   └── Aluno.cs
-    │
-    └── Repositories
-        └── AlunoRepository.cs
+├── DominoPontaDeQuina.Repository
+│   ├── Context
+│   │   └── DominoDbContext.cs
+│   │
+│   └── Repositories
+│       └── UsuarioRepository.cs
+│
+├── DominoPontaDeQuina.Migrations
+│   ├── DominoDbContextFactory.cs
+│   ├── SeedData.cs
+│   ├── domino.db
+│   └── Migrations
+│
+└── DominoPontaDeQuina.Tests
 ```
 
 ---
 
-## 🗃️ Estrutura da tabela
+## ⚙️ Tecnologias utilizadas
 
-```sql
-CREATE TABLE Alunos
-(
-    Id INT IDENTITY(1,1) PRIMARY KEY,
-    Nome NVARCHAR(100) NOT NULL,
-    Idade INT NOT NULL,
-    Email NVARCHAR(200) NULL,
-    DataMatricula DATETIME NOT NULL DEFAULT GETDATE()
-);
+* C#
+* .NET 8
+* Entity Framework Core
+* SQLite
+* Fluent API
+* Data Annotations
+* Migrations
+* Repository Pattern
+* DbContext
+* DbSet
+
+---
+
+## 🔧 Configuração das entidades
+
+### ✅ Usuario — Fluent API
+
+* Configuração realizada no método `OnModelCreating()`.
+* Definição da tabela.
+* Configuração das propriedades.
+* Criação de índices.
+* Configuração dos relacionamentos.
+* Definição do comportamento de exclusão.
+
+---
+
+### ✅ Jogador — Data Annotations
+
+* Utilização de atributos.
+* Configuração da chave primária.
+* Definição dos relacionamentos.
+* Configuração dos nomes das colunas.
+* Definição das restrições das propriedades.
+
+---
+
+### ✅ Jogo — Convenções do Entity Framework
+
+* Configuração automática realizada pelo EF Core.
+* Utilização apenas das propriedades da entidade.
+* Ausência de atributos e Fluent API.
+
+---
+
+## 🔄 Fluxo da aplicação
+
+```text
+Criação das entidades
+        ↓
+Configuração do DbContext
+        ↓
+Criação da migração
+        ↓
+Aplicação da migração
+        ↓
+Criação do banco SQLite
+        ↓
+Execução do Seed
+        ↓
+Validação dos dados
 ```
 
 ---
 
-## 🛠️ Tecnologias utilizadas
+## 🔧 Comandos de migração
 
-| Tecnologia         | Aplicação                                 |
-| ------------------ | ----------------------------------------- |
-| ADO.NET            | Acesso aos dados                          |
-| SQL Server         | Banco de dados                            |
-| SqlConnection      | Gerenciamento da conexão                  |
-| SqlCommand         | Execução de comandos SQL                  |
-| SqlParameter       | Prevenção contra SQL Injection            |
-| SqlDataReader      | Leitura em modo conectado                 |
-| SqlDataAdapter     | Leitura em modo desconectado              |
-| DataTable          | Armazenamento temporário dos dados        |
-| Repository Pattern | Organização da camada de acesso aos dados |
-
----
-
-## 🔐 Segurança da aplicação
-
-Todas as operações do projeto utilizam **consultas parametrizadas**, reduzindo o risco de ataques de **SQL Injection**.
-
-```csharp
-cmd.Parameters.Add(
-    "@Nome",
-    SqlDbType.NVarChar,
-    100
-).Value = aluno.Nome;
-```
-
----
-
-## 🔌 Modos de acesso aos dados
-
-### 🔗 Modo conectado
-
-Utiliza o `SqlDataReader`, mantendo a conexão aberta durante a leitura dos dados.
-
-**Métodos utilizados:**
-
-* `ObterTodos()`
-* `ObterPorId()`
-* `BuscarPorNome()`
-
----
-
-### 💾 Modo desconectado
-
-Utiliza o `SqlDataAdapter` e o `DataTable`, permitindo que os dados sejam carregados na memória após o fechamento da conexão.
-
-**Método utilizado:**
-
-* `ObterTodosDesconectado()`
-
----
-
-## ▶️ Como executar o projeto
-
-### Clone o repositório
+### Instalar o Entity Framework CLI
 
 ```bash
-git clone https://github.com/isadorameneghetti/hands-on-c.git
+dotnet tool install --global dotnet-ef
 ```
 
-### Acesse a branch
+### Criar a migração
 
 ```bash
-git checkout hands-on-08
+cd DominoPontaDeQuina.Migrations
+
+dotnet ef migrations add InitialCreate \
+--context DominoDbContext \
+--startup-project .
 ```
 
-### Entre no diretório do projeto
+### Aplicar a migração
 
 ```bash
-cd ADOLab
+dotnet ef database update \
+--context DominoDbContext \
+--startup-project .
 ```
 
-### Restaure os pacotes
+### Remover a última migração
+
+```bash
+dotnet ef migrations remove \
+--context DominoDbContext \
+--startup-project .
+```
+
+---
+
+## 🚀 Como executar o projeto
+
+### Restaurar os pacotes
 
 ```bash
 dotnet restore
 ```
 
-### Compile o projeto
+### Entrar no projeto de migrações
 
 ```bash
-dotnet build
+cd DominoPontaDeQuina.Migrations
 ```
 
-### Execute a aplicação
+### Criar a migration
 
 ```bash
-dotnet run --project ADOLab.Console/ADOLab.Console.csproj
+dotnet ef migrations add InitialCreate
+```
+
+### Atualizar o banco de dados
+
+```bash
+dotnet ef database update
+```
+
+### Executar a aplicação
+
+```bash
+dotnet run
 ```
 
 ---
 
-## 🧠 Conceitos aplicados
+## 📚 Conceitos aplicados
 
-* CRUD
-* ADO.NET
-* SQL Injection
-* Repository Pattern
-* SqlDataReader
-* SqlDataAdapter
-* DataTable
-* ExecuteScalar
-* ExecuteReader
-* ExecuteNonQuery
-* Centralização da connection string
-* Boas práticas com `using`
+* Entity Framework Core.
+* ORM (Object-Relational Mapping).
+* Fluent API.
+* Data Annotations.
+* Convenções do EF Core.
+* Migrations.
+* SQLite.
+* Relacionamentos entre entidades.
+* DbContext.
+* DbSet.
+* Seed Data.
+* Repository Pattern.
 
 ---
 
-## 📊 Resultados obtidos
+## 📈 Resultados obtidos
 
-* ✅ CRUD completo implementado.
-* ✅ Consultas utilizando o modo conectado.
-* ✅ Consultas utilizando o modo desconectado.
-* ✅ Proteção contra SQL Injection.
-* ✅ Separação das responsabilidades do projeto.
-* ✅ Organização da aplicação utilizando o Repository Pattern.
+* ✅ Modelagem completa do banco de dados.
+* ✅ Configuração utilizando três abordagens diferentes.
+* ✅ Relacionamentos implementados.
+* ✅ Migrações funcionando corretamente.
+* ✅ Banco SQLite configurado.
+* ✅ Seed de dados implementado.
+* ✅ Estrutura organizada em camadas.
 
 ---
 
@@ -241,12 +279,12 @@ dotnet run --project ADOLab.Console/ADOLab.Console.csproj
 
 ## 🎓 Informações acadêmicas
 
-| Item        | Informação                           |
-| ----------- | ------------------------------------ |
-| Disciplina  | Acesso a Bancos de Dados com ADO.NET |
-| Professor   | Vinícius Costa Santos                |
-| Instituição | FIAP                                 |
-| Ano         | 2026                                 |
+| Item        | Informação                                     |
+| ----------- | ---------------------------------------------- |
+| Disciplina  | Entity Framework Core - Acesso a Dados com ORM |
+| Professor   | Vinícius Costa Santos                          |
+| Instituição | FIAP                                           |
+| Ano         | 2026                                           |
 
 ---
 
